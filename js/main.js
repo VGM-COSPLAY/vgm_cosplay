@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ==================================================
-    // 2. CARTES : VIDÉOS, SON, TILT 3D ET DÉTAILS
+    // 2. CARTES : VIDÉOS, SON ET EFFET 3D
     // ==================================================
 
     const hoverSound = new Audio("hover-sound.mp3");
@@ -51,15 +51,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.querySelectorAll(".card-box").forEach(card => {
 
-        const img = card.querySelector("img");
         const video = card.querySelector("video");
 
         let isPressed = false;
         const maxTilt = 12;
-
-        if (img) {
-            img.style.display = "block";
-        }
 
         if (video) {
 
@@ -76,8 +71,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         }
 
-        // Survol de la carte
-
         card.addEventListener("mouseenter", () => {
 
             if (video) {
@@ -85,25 +78,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 video.style.opacity = "1";
                 video.currentTime = 0;
 
-                const playPromise = video.play();
-
-                if (playPromise !== undefined) {
-                    playPromise.catch(() => {});
-                }
+                video.play().catch(() => {});
 
             }
 
             hoverSound.currentTime = 0;
-
-            const soundPromise = hoverSound.play();
-
-            if (soundPromise !== undefined) {
-                soundPromise.catch(() => {});
-            }
+            hoverSound.play().catch(() => {});
 
         });
-
-        // Fin du survol
 
         card.addEventListener("mouseleave", () => {
 
@@ -122,13 +104,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-        // Affichage des détails au clic
-
         card.addEventListener("click", () => {
             card.classList.toggle("active");
         });
-
-        // Effet 3D
 
         const updateTransform = (x = null, y = null) => {
 
@@ -305,27 +283,19 @@ document.addEventListener("DOMContentLoaded", () => {
         heroVideo.addEventListener("pause", updateBtn);
         heroVideo.addEventListener("ended", updateBtn);
 
-        // Lecture / pause
-
         if (playPauseBtn) {
 
             playPauseBtn.addEventListener("click", () => {
 
                 if (heroVideo.paused) {
-
                     heroVideo.play().catch(() => {});
-
                 } else {
-
                     heroVideo.pause();
-
                 }
 
             });
 
         }
-
-        // Réglage du volume
 
         if (volumeSlider) {
 
@@ -344,8 +314,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
         }
-
-        // Déblocage du son après interaction
 
         const unlockSound = () => {
 
@@ -374,7 +342,6 @@ document.addEventListener("DOMContentLoaded", () => {
         contactToggle.addEventListener("click", event => {
 
             event.stopPropagation();
-
             contactMaster.classList.toggle("open");
 
         });
@@ -420,80 +387,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const tarifsPersonnages = {
 
-        "Robot Géant": {
-            1: 500,
-            2: 850
-        },
-
-        "Le Dévoreur": {
-            1: 400,
-            2: 680
-        },
-
-        "Renard à 9 queues": {
-            1: 500,
-            2: 850
-        },
-
-        "Slenderman": {
-            1: 200,
-            2: 340
-        },
-
-        "Halloween Jack": {
-            1: 300,
-            2: 510
-        },
-
-        "Santa Jack": {
-            1: 300,
-            2: 510
-        },
-
-        "Prince des cauchemars": {
-            1: 250,
-            2: 425
-        },
-
-        "Dieu de la mort": {
-            1: 300,
-            2: 510
-        },
-
-        "Pirate musicien": {
-            1: 300,
-            2: 510
-        },
-
-        "Pirate musicien Noël": {
-            1: 300,
-            2: 510
-        },
-
-        "Bao": {
-            1: 500,
-            2: 850
-        },
-
-        "Ryujin": {
-            1: 500,
-            2: 850
-        },
-
-        "Leprechaun": {
-            1: 250,
-            2: 425
-        },
-
-        "Lapin horreur": {
-            1: 250,
-            2: 425
-        },
-
-        "Magicien de Glace": {
-            1: 250,
-            2: 425
-        }
+        "Robot Géant": { 1: 500, 2: 850 },
+        "Le Dévoreur": { 1: 400, 2: 680 },
+        "Renard à 9 queues": { 1: 500, 2: 850 },
+        "Slenderman": { 1: 200, 2: 340 },
+        "Halloween Jack": { 1: 300, 2: 510 },
+        "Santa Jack": { 1: 300, 2: 510 },
+        "Prince des cauchemars": { 1: 250, 2: 425 },
+        "Dieu de la mort": { 1: 300, 2: 510 },
+        "Pirate musicien": { 1: 300, 2: 510 },
+        "Pirate musicien Noël": { 1: 300, 2: 510 },
+        "Bao": { 1: 500, 2: 850 },
+        "Ryujin": { 1: 500, 2: 850 },
+        "Leprechaun": { 1: 250, 2: 425 },
+        "Lapin horreur": { 1: 250, 2: 425 },
+        "Magicien de Glace": { 1: 250, 2: 425 }
 
     };
 
@@ -503,13 +411,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==================================================
 
     const remisesVGM = {
-
         1: 0,
         2: 10,
         3: 15,
         4: 20,
         5: 25
-
     };
 
 
@@ -553,9 +459,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             const personnages = Array.from(
-                form.querySelectorAll(
-                    'input[name="personnage"]:checked'
-                )
+                form.querySelectorAll('input[name="personnage"]:checked')
             );
 
             const duree = prestation
@@ -563,8 +467,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 : null;
 
             let totalPersonnages = 0;
-
-            // Calcul des tarifs
 
             if (duree) {
 
@@ -580,8 +482,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
-            // Calcul de la remise
-
             const nombrePersonnages = personnages.length;
             const palier = Math.min(nombrePersonnages, 5);
 
@@ -593,14 +493,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const totalFinal = totalPersonnages - remise;
 
-            // Affichage des prix
-
             if (dureeSelectionnee) {
-
                 dureeSelectionnee.textContent = prestation
                     ? prestation.value
                     : "Non sélectionné";
-
             }
 
             if (prixPersonnages) {
@@ -618,8 +514,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (prixTotal) {
                 prixTotal.textContent = formatPrix(totalFinal);
             }
-
-            // Message de remise dynamique
 
             if (messageRemise) {
 
@@ -650,21 +544,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
-            // Retour des informations du devis
-
             return {
 
                 duree: prestation ? prestation.value : "",
 
                 personnages: personnages.map(personnage => personnage.value),
 
-                nombrePersonnages: nombrePersonnages,
+                nombrePersonnages,
 
                 totalInitial: totalPersonnages,
 
-                pourcentageRemise: pourcentageRemise,
+                pourcentageRemise,
 
-                remise: remise,
+                remise,
 
                 total: totalFinal
 
@@ -674,7 +566,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         // --------------------------------------------------
-        // ACTUALISATION AUTOMATIQUE DU CALCUL
+        // ACTUALISATION AUTOMATIQUE
         // --------------------------------------------------
 
         form.addEventListener("change", event => {
@@ -684,149 +576,155 @@ document.addEventListener("DOMContentLoaded", () => {
                     'input[name="prestation"], input[name="personnage"]'
                 )
             ) {
-
                 calculerDevis();
-
             }
 
         });
-
-        // Premier calcul au chargement
 
         calculerDevis();
 
 
         // --------------------------------------------------
-        // ENVOI DU FORMULAIRE AVEC FORMSUBMIT
+        // ENVOI DU FORMULAIRE FORMSUBMIT
         // --------------------------------------------------
 
         form.addEventListener("submit", async event => {
 
             event.preventDefault();
 
-            // Vérification des champs obligatoires
-
             if (!form.reportValidity()) return;
 
-            const data = new FormData(form);
             const estimation = calculerDevis();
 
             if (!estimation.duree) {
-
                 alert("Veuillez sélectionner une durée de prestation.");
                 return;
-
             }
 
             if (estimation.personnages.length === 0) {
-
                 alert("Veuillez sélectionner au moins un personnage.");
                 return;
-
             }
-
-            // Ajout des informations du devis à l'e-mail
-
-            data.set("Prix estimatif", formatPrix(estimation.total));
-            data.set("Prix initial", formatPrix(estimation.totalInitial));
-            data.set("Remise VGM", estimation.pourcentageRemise + " %");
-            data.set("Montant de la remise", formatPrix(estimation.remise));
-            data.set("Nombre de personnages", estimation.nombrePersonnages);
-            data.set(
-                "Personnages sélectionnés",
-                estimation.personnages.join(", ")
-            );
-            data.set("Durée de prestation", estimation.duree);
-
-            // Création du récapitulatif
-
-            const recap = {
-
-                client: data.get("client"),
-                prestation: estimation.duree,
-                personnages: estimation.personnages,
-                nombrePersonnages: estimation.nombrePersonnages,
-                totalInitial: estimation.totalInitial,
-                pourcentageRemise: estimation.pourcentageRemise,
-                remise: estimation.remise,
-                prixEstimatif: estimation.total,
-                date: data.get("date"),
-                adresse: data.get("adresse"),
-                ville: data.get("ville"),
-                codePostal: data.get("codePostal"),
-                nom: data.get("nom"),
-                email: data.get("email"),
-                telephone: data.get("telephone"),
-                details: data.get("details")
-
-            };
-
-            console.log("Demande de devis VGM :", recap);
-
-            // Désactivation du bouton pendant l'envoi
 
             const bouton = form.querySelector('button[type="submit"]');
 
-            if (bouton) {
+            if (bouton && bouton.disabled) return;
 
+            const texteBoutonInitial = bouton
+                ? bouton.textContent
+                : "";
+
+            if (bouton) {
                 bouton.disabled = true;
                 bouton.textContent = "Envoi en cours...";
-
             }
 
             try {
 
-                // Utilisation de l'adresse AJAX FormSubmit
+                // Construction des données du formulaire
+                const formData = new FormData(form);
+                const data = {};
 
-                const url = form.action.replace(
-                    "https://formsubmit.co/",
-                    "https://formsubmit.co/ajax/"
-                );
+                for (const [key, value] of formData.entries()) {
 
-                const response = await fetch(url, {
+                    if (data[key] !== undefined) {
 
-                    method: "POST",
+                        if (!Array.isArray(data[key])) {
+                            data[key] = [data[key]];
+                        }
 
-                    body: data,
+                        data[key].push(value);
 
-                    headers: {
-                        "Accept": "application/json"
+                    } else {
+
+                        data[key] = value;
+
                     }
-
-                });
-
-                const result = await response.json();
-
-                if (
-                    !response.ok ||
-                    (result.success !== "true" && result.success !== true)
-                ) {
-
-                    throw new Error(
-                        result.message || "Erreur lors de l'envoi du formulaire."
-                    );
 
                 }
 
-                window.location.href = "merci.html";
+                // Configuration FormSubmit
+                data["_subject"] =
+                    "Nouvelle demande de devis - VGM Cosplay";
+
+                data["_captcha"] = "true";
+                data["_template"] = "table";
+
+                // Informations tarifaires
+                data["Prix estimatif"] = formatPrix(estimation.total);
+                data["Prix initial"] = formatPrix(estimation.totalInitial);
+                data["Remise VGM"] =
+                    estimation.pourcentageRemise + " %";
+
+                data["Montant de la remise"] =
+                    formatPrix(estimation.remise);
+
+                data["Nombre de personnages"] =
+                    estimation.nombrePersonnages;
+
+                data["Personnages sélectionnés"] =
+                    estimation.personnages.join(", ");
+
+                data["Durée de prestation"] = estimation.duree;
+
+                console.log("Données envoyées :", data);
+
+                // Envoi AJAX
+                const response = await fetch(
+                    "https://formsubmit.co/ajax/vgm_cosplay@outlook.fr",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json"
+                        },
+                        body: JSON.stringify(data)
+                    }
+                );
+
+                // Lecture sécurisée de la réponse
+                const responseText = await response.text();
+
+                console.log("Statut HTTP :", response.status);
+                console.log("Réponse brute FormSubmit :", responseText);
+
+                let result;
+
+                try {
+                    result = JSON.parse(responseText);
+                } catch {
+                    throw new Error(
+                        "Réponse serveur invalide : " + responseText
+                    );
+                }
+
+                console.log("Réponse FormSubmit :", result);
+
+                if (!response.ok || String(result.success) !== "true") {
+                    throw new Error(
+                        result.message || "Erreur lors de l'envoi FormSubmit."
+                    );
+                }
+
+                // Redirection après confirmation
+                window.location.href =
+                    "https://www.vgmcosplay.com/merci.html";
 
             } catch (error) {
 
                 console.error("Erreur FormSubmit :", error);
 
                 alert(
-                    "Une erreur est survenue pendant l'envoi. Vérifiez votre connexion et réessayez."
+                    "Erreur lors de l'envoi du devis :\n" +
+                    error.message +
+                    "\n\nVeuillez réessayer ou nous contacter directement."
                 );
 
             } finally {
 
-                // Réactivation du bouton
-
                 if (bouton) {
-
                     bouton.disabled = false;
-                    bouton.textContent = "Envoyer ma demande de devis";
-
+                    bouton.textContent = texteBoutonInitial;
                 }
 
             }
