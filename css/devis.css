@@ -99,4 +99,407 @@ footer {
     transform: scale(1.1) rotate(-5deg);
 }
 
+/* =========================
+   RESET & BASE
+========================= */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
+body {
+    font-family: Arial, sans-serif;
+    background: url('images/fond_agenda_desktop.jpg')
+                no-repeat center center/cover;
+    background-attachment: fixed;
+    color: #fff;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    background: #111;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 15px 30px;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #ffcc00;
+    color: #000;
+    font-weight: bold;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255,204,0,.6);
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.devis-container {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 70px auto;
+    padding: 0 20px;
+}
+
+.devis-container h1 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(to right,
+        #0e0e0e, #1a1a1a, #0e0e0e);
+    padding: 20px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+.devis-section {
+    background: rgba(0,0,0,.75);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+.devis-section h2 {
+    color: #ffcc00;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.devis-section h3 {
+    color: #ffcc00;
+    margin: 20px 0 12px;
+}
+
+.section-description {
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   CHOIX
+========================= */
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.choice-card {
+    cursor: pointer;
+}
+
+.choice-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.choice-card span {
+    display: block;
+    text-align: center;
+    padding: 15px;
+    background: rgba(255,255,255,.08);
+    border: 2px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.choice-card:hover span {
+    border-color: #ffcc00;
+}
+
+.choice-card input:checked + span {
+    background: rgba(255,204,0,.2);
+    border-color: #ffcc00;
+    color: #ffcc00;
+    box-shadow: 0 0 15px rgba(255,204,0,.3);
+}
+
+/* =========================
+   PERSONNAGES
+========================= */
+.personnages-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px 15px;
+}
+
+.personnage-card {
+    cursor: pointer;
+    text-align: center;
+}
+
+.personnage-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.personnage-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 5px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.personnage-content img {
+    
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    border: none;
+    border-radius: 0;
+    display: block;
+    transition: .3s;
+}
+
+
+.personnage-content span {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.personnage-card:hover .personnage-content {
+    transform: scale(1.05);
+}
+
+.personnage-card input:checked +
+.personnage-content {
+    border-color: #ffcc00;
+    background: rgba(255,204,0,.12);
+    box-shadow: 0 0 18px rgba(255,204,0,.4);
+}
+
+
+/* =========================
+   FORMULAIRES
+========================= */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ffcc00;
+}
+
+.form-group input[type="date"] {
+    color-scheme: dark;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+/* =========================
+   BOUTON ENVOI
+========================= */
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #ffcc00;
+    color: #000;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 25px rgba(255,204,0,.6);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background: #111;
+    padding: 30px 10px;
+    text-align: center;
+    color: #aaa;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 700px) {
+
+    .devis-container {
+        margin: 35px auto;
+    }
+
+    .devis-container h1 {
+        font-size: 25px;
+    }
+
+    .devis-section {
+        padding: 20px 15px;
+    }
+
+    .devis-section h2 {
+        font-size: 20px;
+    }
+
+    .personnages-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px 5px;
+    }
+
+    .personnage-content img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .personnage-content span {
+        font-size: 12px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .choice-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* =========================
+   PRIX ESTIMATIF
+========================= */
+
+.estimation-section {
+    border: 2px solid #ffcc00;
+}
+
+.estimation-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.estimation-detail div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    background: rgba(255,255,255,.07);
+    border-radius: 8px;
+}
+
+.estimation-detail strong {
+    color: #ffcc00;
+}
+
+.estimation-total {
+    background: rgba(255,204,0,.15);
+    border: 1px solid #ffcc00;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.estimation-total span {
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.estimation-total strong {
+    color: #ffcc00;
+    font-size: 30px;
+}
+
+.estimation-note {
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+
+.remise {
+    color: #16a34a;
+    font-weight: 700;
+}
+
+.total {
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+
+@media (max-width: 500px) {
+    .estimation-total {
+        flex-direction: column;
+        text-align: center;
+    }
+}

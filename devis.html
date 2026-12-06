@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agenda 2026 - VGM Cosplay</title>
+<title>Devis - VGM Cosplay</title>
 <link rel="stylesheet" href="css/devis.css">
 <link rel="stylesheet" href="css/devis_mobile.css">
 <link rel="stylesheet" href="css/main_mobile.css">
@@ -17,20 +17,364 @@
     </nav>
 </header>
 
-<main class="agenda-container">
-    <h1>Page bientôt disponible !</h1>
+<main class="devis-container">
 
+    <h1>Demande de devis</h1>
+
+    <form
+    id="devisForm"
+    action="https://formsubmit.co/vgm_cosplay@outlook.fr"
+    method="POST"
+>
+
+
+<!-- CONFIGURATION FORMSUBMIT -->
+
+<input type="hidden" name="_subject"
+       value="Nouvelle demande de devis - VGM Cosplay">
+
+<input type="hidden" name="_captcha" value="true">
+
+<input type="hidden" name="_template" value="table">
+
+<input type="hidden" name="_next"
+       value="https://www.vgmcosplay.com/merci.html">
+
+
+
+        <!-- TYPE DE CLIENT -->
+        <section class="devis-section">
+            <h2>1. Vous êtes</h2>
+
+            <div class="choice-grid">
+                <label class="choice-card">
+                    <input type="radio" name="client" value="Particulier" required>
+                    <span>Particulier</span>
+                </label>
+
+                <label class="choice-card">
+                    <input type="radio" name="client" value="Entreprise">
+                    <span>Entreprise</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- PRESTATION -->
+        
+<!-- PRESTATION -->
+<section class="devis-section">
+    <h2>2. Votre prestation</h2>
+
+    <p class="section-description">
+        Choisissez la durée de votre prestation.
+    </p>
+
+    <div class="choice-grid">
+
+        <label class="choice-card">
+            <input type="radio" name="prestation"
+                   value="1 jour" required>
+            <span>1 journée</span>
+        </label>
+
+        <label class="choice-card">
+            <input type="radio" name="prestation"
+                   value="2 jours">
+            <span>2 journées</span>
+        </label>
+
+    </div>
+</section>
+
+
+        <!-- PERSONNAGES -->
+        <section class="devis-section">
+            <h2>3. Choisissez votre personnage</h2>
+
+            <p class="section-description">
+                Sélectionnez le personnage que vous souhaitez
+                retrouver lors de votre événement.
+            </p>
+
+            <div class="personnages-grid">
+
+                
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Robot Géant">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/goldorak.png"
+                             alt="Personnage 1">
+                        <span>Robot Géant</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Le Dévoreur">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/galactus.png"
+                             alt="Personnage 2">
+                        <span>Le Dévoreur</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Renard à 9 queues">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/kyubi.png"
+                             alt="Personnage 3">
+                        <span>Renard à 9 queues</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Slenderman">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/slenderman.png"
+                             alt="Personnage 4">
+                        <span>Slenderman</span>
+                    </span>
+                </label>
+                
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Halloween Jack">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/halloween_jack.png"
+                             alt="Personnage 5">
+                        <span>Halloween Jack</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Santa Jack">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/santa_jack.png"
+                             alt="Personnage 6">
+                        <span>Santa Jack</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Prince des cauchemars">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/oogie_boogie.png"
+                             alt="Personnage 7">
+                        <span>Prince des cauchemars</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Dieu de la mort">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/ryuk.png"
+                             alt="Personnage 8">
+                        <span>Dieu de la mort</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Pirate musicien">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/brook.png"
+                             alt="Personnage 1">
+                        <span>Pirate musicien</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Pirate musicien Noël">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/santa_brook.png"
+                             alt="Personnage 10">
+                        <span>Pirate musicien Noël</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Bao">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/bao.png"
+                             alt="Personnage 11">
+                        <span>Bao</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Ryujin">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/ryujin.png"
+                             alt="Personnage 12">
+                        <span>Ryujin</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Leprechaun">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/leprechaun.png"
+                             alt="Personnage 13">
+                        <span>Leprechaun</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Lapin horreur">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/lapin_horreur.png"
+                             alt="Personnage 14">
+                        <span>Lapin horreur</span>
+                    </span>
+                </label>
+
+                <label class="personnage-card">
+                    <input type="checkbox" name="personnage"
+                           value="Magicien de Glace">
+                    <span class="personnage-content">
+                        <img src="images/pastilles/costume_hivernal.png"
+                             alt="Personnage 15">
+                        <span>Magicien de Glace</span>
+                    </span>
+                </label>
+
+
+                    </div>
+        </section>
+
+<!-- PRIX ESTIMATIF -->
+
+<section class="devis-section estimation-section">
+
+    <h2>4. Estimation de votre devis</h2>
+
+    <p class="section-description">
+        Voici une estimation du montant de votre prestation
+        selon le forfait et les personnages sélectionnés.
+    </p>
+
+    <div class="estimation-detail">
+
+        <div>
+            <span>Durée sélectionnée :</span>
+            <strong id="dureeSelectionnee">0 €</strong>
+        </div>
+
+        <div>
+            <span>Total des personnages :</span>
+            <strong id="prixPersonnages">0 €</strong>
+        </div>
+
+        <div class="ligne-prix remise">
+            <span>Remise VGM :</span>
+            <strong id="prixRemise">0 €</strong>
+        </div>
+
+        <p id="messageRemise"></p>
+
+    </div>
+
+    <div class="estimation-total">
+        <span>PRIX ESTIMATIF</span>
+        <strong id="prixEstimatif">0 €</strong>
+    </div>
+
+    <p class="estimation-note">
+        Ce montant est donné à titre indicatif.
+        Un devis définitif vous sera communiqué après étude
+        de votre demande.
+    </p>
+
+</section>
+
+
+            
+
+        
+
+        <!-- EVENEMENT -->
+        <section class="devis-section">
+            <h2>5. Votre événement</h2>
+
+            <div class="form-group">
+                <label for="date">Date souhaitée</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="adresse">Adresse de l'événement</label>
+                <input type="text" id="adresse" name="adresse"
+                       placeholder="Adresse complète" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="ville">Ville</label>
+                    <input type="text" id="ville" name="ville" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="codePostal">Code postal</label>
+                    <input type="text" id="codePostal"
+                           name="codePostal" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="details">Informations complémentaires</label>
+                <textarea id="details" name="details"
+                          rows="4"
+                          placeholder="Décrivez votre événement..."></textarea>
+            </div>
+        </section>
+
+        <!-- COORDONNEES -->
+        <section class="devis-section">
+            <h2>6. Vos coordonnées</h2>
+
+            <div class="form-group">
+                <label for="nom">Nom et prénom - Raison Sociale</label>
+                <input type="text" id="nom" name="nom" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Adresse e-mail</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telephone">Téléphone</label>
+                <input type="tel" id="telephone" name="telephone" required>
+            </div>
+        </section>
+
+        <button type="submit" class="submit-btn">
+            Envoyer ma demande de devis
+        </button>
+
+    </form>
 
 </main>
 
 <footer>
-    <div class="footer-content">
-        <img src="images/footer/logo_vgm.png" class="footer-logo" alt="Logo Footer 1">
-
-        <h4>VGM Cosplay<br>Version 1.9.12 • © 2026</h4>
-
-        <img src="images/footer/logo_kazuko.png" class="footer-logo" alt="Logo Footer 2">
-    </div>
+  <div class="footer-content">
+    <img src="images/footer/logo_vgm.png" alt="Logo VGM Cosplay" class="footer-logo">
+    
+    <h4>VGM Cosplay<br>Version 1.10.00 • © 2026</h4>
+    
+    <img src="images/footer/logo_kazuko.png" alt="Logo Association" class="footer-logo">
+  </div>
 </footer>
 
 <script src="js/main.js"></script>
