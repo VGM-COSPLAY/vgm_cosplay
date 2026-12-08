@@ -524,36 +524,48 @@ header::after {
 
 
 /* =========================
-   CONTACT FLOAT BUTTONS
+   CONTACT FLOAT BUTTONS (MÊME TAILLE)
 ========================= */
 .contact-float-group {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
+    bottom: 20px;
+    right: 20px;
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    z-index: 200;
+    align-items: flex-end;
+    gap: 12px;
+    z-index: 950;
 }
 
 .contact-float {
+    width: 130px; /* même largeur pour Devis, Mail et Facebook */
     background-color: #ffcc00;
     color: #000;
-    padding: 12px 18px;
+    padding: 10px 16px;
     border-radius: 50px;
     font-weight: bold;
     text-decoration: none;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    justify-content: flex-start;
     gap: 8px;
     font-size: 0.9em;
+    white-space: nowrap;
 }
 
 .contact-float:hover {
     transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 768px) {
+    .contact-float {
+        width: 110px;
+        padding: 8px 14px;
+        font-size: 0.82em;
+    }
 }
 
 /* =========================
@@ -708,15 +720,9 @@ footer {
 
 
 
-/* =================================
+/* =========================
    FOND VIDÉO HIVERNAL
-================================= */
-
-body {
-    isolation: isolate;
-}
-
-/* Vidéo de neige */
+========================= */
 #winter-background {
     position: fixed;
     inset: 0;
@@ -726,11 +732,6 @@ body {
     opacity: 0.45;
     pointer-events: none;
     z-index: -1;
-}
-
-/* Le contenu du site reste interactif */
-body > *:not(#winter-background) {
-    position: relative;
 }
 
 
