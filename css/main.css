@@ -357,15 +357,15 @@ header::after {
 
 .card-box.active .details { max-height: 1000px; }
 
-/* vidéo alignée exactement sur l'image */
 .card-box .card-video {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: auto;  /* la vidéo garde la hauteur de l'image */
-    max-height: 100%; /* jamais plus grande que la carte initiale */
+    top: 20px;
+    left: 20px;
+    width: calc(100% - 40px);
+    max-height: 350px; /* tu pourras ajuster ce chiffre si besoin selon la hauteur de tes images */
+    height: 100%;
     object-fit: cover;
+    object-position: center top;
     border-radius: 12px;
     opacity: 0;
     z-index: 2;
@@ -373,8 +373,15 @@ header::after {
     transition: opacity 0.25s ease;
 }
 
-.card-box:hover .card-video {
+.card-box:hover .card-video,
+.card-box.active .card-video {
     opacity: 1;
+}
+
+.card-box h3,
+.card-box .details {
+    position: relative;
+    z-index: 3;
 }
 
 
