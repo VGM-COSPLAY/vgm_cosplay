@@ -705,3 +705,32 @@ footer {
     display: none;
 }
 
+
+
+
+/* =================================
+   FOND VIDÉO HIVERNAL
+================================= */
+
+body {
+    isolation: isolate;
+}
+
+/* Vidéo de neige */
+#winter-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Le contenu du site reste interactif */
+body > *:not(#winter-background) {
+    position: relative;
+}
+
+
