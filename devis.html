@@ -20,24 +20,10 @@
 
     <h1>Demande de devis</h1>
 
-    <form
-    id="devisForm"
-    action="https://formsubmit.co/vgm_cosplay@outlook.fr"
-    method="POST"
->
+    <form id="devisForm">
 
 
-<!-- CONFIGURATION FORMSUBMIT -->
 
-<input type="hidden" name="_subject"
-       value="Nouvelle demande de devis - VGM Cosplay">
-
-<input type="hidden" name="_captcha" value="true">
-
-<input type="hidden" name="_template" value="table">
-
-<input type="hidden" name="_next"
-       value="https://www.vgmcosplay.com/merci.html">
 
 
 
@@ -267,7 +253,7 @@
 
         <div>
             <span>Durée sélectionnée :</span>
-            <strong id="dureeSelectionnee">0 €</strong>
+            <strong id="dureeSelectionnee">Non sélectionnée</strong>
         </div>
 
         <div>
@@ -358,9 +344,32 @@
             </div>
         </section>
 
-        <button type="submit" class="submit-btn">
-            Envoyer ma demande de devis
-        </button>
+        <button type="submit" class="submit-btn" id="genererDevis">
+    Générer mon devis PDF
+</button>
+
+<!-- RESULTAT DE LA GENERATION -->
+<div id="resultatDevis" class="resultat-devis" hidden>
+
+    <h2>Votre devis est prêt !</h2>
+
+    <p>
+        Votre estimation a été générée avec succès.
+        Vous pouvez maintenant télécharger votre document
+        ou nous le transmettre directement.
+    </p>
+
+    <button type="button" id="telechargerPDF" class="pdf-btn">
+        Télécharger mon devis PDF
+    </button>
+
+    <button type="button" id="envoyerPDF" class="email-btn">
+        Envoyer automatiquement à VGM Cosplay
+    </button>
+
+    <p id="statutEnvoi" aria-live="polite"></p>
+
+</div>
 
     </form>
 
@@ -370,12 +379,19 @@
   <div class="footer-content">
     <img src="images/footer/logo_vgm.png" alt="Logo VGM Cosplay" class="footer-logo">
     
-    <h4>VGM Cosplay<br>Version 1.10.1 • © 2026</h4>
+    <h4>VGM Cosplay<br>Version 1.10.2 • © 2026</h4>
     
     <img src="images/footer/logo_kazuko.png" alt="Logo Association" class="footer-logo">
   </div>
 </footer>
 
+<!-- GENERATION PDF -->
+<script src="https://cdn.jsdelivr.net/npm/jspdf@3.0.3/dist/jspdf.umd.min.js"></script>
+
+<!-- ENVOI EMAIL -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+
+<!-- JAVASCRIPT DU SITE -->
 <script src="js/main.js"></script>
 
 </body>

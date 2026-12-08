@@ -9,17 +9,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const nav = document.getElementById("menu");
 
     if (burger && nav) {
-
         burger.addEventListener("click", () => {
             nav.classList.toggle("open");
         });
 
         nav.querySelectorAll('a[href^="#"]').forEach(link => {
-
             link.addEventListener("click", event => {
-
                 const href = link.getAttribute("href");
-
                 nav.classList.remove("open");
 
                 if (!href || href === "#") return;
@@ -28,17 +24,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (target) {
                     event.preventDefault();
-
                     target.scrollIntoView({
                         behavior: "smooth",
                         block: "start"
                     });
                 }
-
             });
-
         });
-
     }
 
 
@@ -52,39 +44,34 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".card-box").forEach(card => {
 
         const video = card.querySelector("video");
-
         let isPressed = false;
         const maxTilt = 12;
 
         if (video) {
-
-            video.style.position = "absolute";
-            video.style.top = "0";
-            video.style.left = "0";
-            video.style.width = "100%";
-            video.style.height = "100%";
-            video.style.objectFit = "cover";
-            video.style.pointerEvents = "none";
-            video.style.opacity = "0";
+            Object.assign(video.style, {
+                position: "absolute",
+                top: "0",
+                left: "0",
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                pointerEvents: "none",
+                opacity: "0"
+            });
 
             video.pause();
-
         }
 
         card.addEventListener("mouseenter", () => {
 
             if (video) {
-
                 video.style.opacity = "1";
                 video.currentTime = 0;
-
                 video.play().catch(() => {});
-
             }
 
             hoverSound.currentTime = 0;
             hoverSound.play().catch(() => {});
-
         });
 
         card.addEventListener("mouseleave", () => {
@@ -101,7 +88,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             card.style.removeProperty("--x");
             card.style.removeProperty("--y");
-
         });
 
         card.addEventListener("click", () => {
@@ -135,7 +121,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 rotateX(${-rotateX}deg)
                 rotateY(${rotateY}deg)
             `;
-
         };
 
         card.addEventListener("mousemove", event => {
@@ -146,7 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 event.clientX - rect.left,
                 event.clientY - rect.top
             );
-
         });
 
         card.addEventListener("mousedown", event => {
@@ -159,7 +143,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 event.clientX - rect.left,
                 event.clientY - rect.top
             );
-
         });
 
         card.addEventListener("mouseup", event => {
@@ -172,9 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 event.clientX - rect.left,
                 event.clientY - rect.top
             );
-
         });
-
     });
 
 
@@ -191,12 +172,9 @@ document.addEventListener("DOMContentLoaded", () => {
             entries.forEach(entry => {
 
                 if (entry.isIntersecting) {
-
                     entry.target.classList.add("visible");
                     revealObserver.unobserve(entry.target);
-
                 }
-
             });
 
         }, {
@@ -212,7 +190,6 @@ document.addEventListener("DOMContentLoaded", () => {
         reveals.forEach(element => {
             element.classList.add("visible");
         });
-
     }
 
 
@@ -233,13 +210,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 !Number.isSafeInteger(Number(count)) ||
                 Number(count) < 0
             ) {
-
                 count = Math.floor(900 + Math.random() * 400);
 
             } else {
 
                 count = Number(count);
-
             }
 
             count += 1;
@@ -251,10 +226,9 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
 
             console.warn("Compteur indisponible :", error);
+
             counterEl.textContent = "1000";
-
         }
-
     }
 
 
@@ -274,7 +248,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             playPauseBtn.textContent =
                 heroVideo.paused ? "▶️" : "⏸️";
-
         };
 
         updateBtn();
@@ -289,12 +262,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (heroVideo.paused) {
                     heroVideo.play().catch(() => {});
+
                 } else {
+
                     heroVideo.pause();
                 }
-
             });
-
         }
 
         if (volumeSlider) {
@@ -310,9 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     1,
                     Math.max(0, Number(volumeSlider.value))
                 );
-
             });
-
         }
 
         const unlockSound = () => {
@@ -321,12 +292,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             document.removeEventListener("click", unlockSound);
             document.removeEventListener("touchstart", unlockSound);
-
         };
 
         document.addEventListener("click", unlockSound);
         document.addEventListener("touchstart", unlockSound);
-
     }
 
 
@@ -342,8 +311,8 @@ document.addEventListener("DOMContentLoaded", () => {
         contactToggle.addEventListener("click", event => {
 
             event.stopPropagation();
-            contactMaster.classList.toggle("open");
 
+            contactMaster.classList.toggle("open");
         });
 
         document.addEventListener("click", event => {
@@ -351,9 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!contactMaster.contains(event.target)) {
                 contactMaster.classList.remove("open");
             }
-
         });
-
     }
 
 
@@ -377,7 +344,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         footerObserver.observe(footer);
-
     }
 
 
@@ -402,7 +368,6 @@ document.addEventListener("DOMContentLoaded", () => {
         "Leprechaun": { 1: 250, 2: 425 },
         "Lapin horreur": { 1: 250, 2: 425 },
         "Magicien de Glace": { 1: 250, 2: 425 }
-
     };
 
 
@@ -425,32 +390,114 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function formatPrix(prix) {
 
-        return prix.toLocaleString("fr-FR", {
+        return Number(prix).toLocaleString("fr-FR", {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
         }) + " €";
-
     }
+
+    // Format spécial réservé aux deux montants du PDF
+
+    function formatPrixPDF(prix) {
+    return Number(prix).toFixed(2).replace(".", ",") + " €";
+}
 
 
     // ==================================================
-    // 11. FORMULAIRE DE DEVIS
+    // 11. FORMULAIRE DE DEVIS VGM COSPLAY
     // ==================================================
 
     const form = document.getElementById("devisForm");
 
     if (form) {
 
-        const dureeSelectionnee = document.getElementById("dureeSelectionnee");
-        const prixPersonnages = document.getElementById("prixPersonnages");
-        const prixTotal = document.getElementById("prixEstimatif");
-        const remiseEl = document.getElementById("prixRemise");
-        const messageRemise = document.getElementById("messageRemise");
+        const dureeSelectionnee =
+            document.getElementById("dureeSelectionnee");
+
+        const prixPersonnages =
+            document.getElementById("prixPersonnages");
+
+        const prixTotal =
+            document.getElementById("prixEstimatif");
+
+        const remiseEl =
+            document.getElementById("prixRemise");
+
+        const messageRemise =
+            document.getElementById("messageRemise");
+
+        const resultatDevis =
+            document.getElementById("resultatDevis");
+
+        const boutonGeneration =
+            document.getElementById("genererDevis");
+
+        const boutonEnvoi =
+            document.getElementById("envoyerPDF");
+
+        const boutonPDF =
+            document.getElementById("telechargerPDF");
+
+        const statutEnvoi =
+            document.getElementById("statutEnvoi");
 
 
-        // --------------------------------------------------
-        // CALCUL DU DEVIS
-        // --------------------------------------------------
+        // IDENTIFIANTS EMAILJS
+
+        const EMAILJS_SERVICE_ID = "devis_formulaire";
+        const EMAILJS_TEMPLATE_ID = "template_ycb7glg";
+        const EMAILJS_PUBLIC_KEY = "TL5kaR4ZUZCvBYdFW";
+        const EMAILJS_DESTINATAIRE = "vgm_cosplay@outlook.fr";
+        const EMAILJS_CONFIRMATION_TEMPLATE_ID = "template_s0t7hj2";
+
+
+        let dernieresInfosDevis = null;
+        let devisPretAEnvoyer = false;
+
+
+        // ==================================================
+        // AFFICHAGE DES MESSAGES
+        // ==================================================
+
+        function afficherStatut(message, succes = false) {
+
+            if (!statutEnvoi) return;
+
+            statutEnvoi.textContent = message;
+
+            statutEnvoi.classList.toggle(
+                "envoi-reussi",
+                succes
+            );
+
+            statutEnvoi.classList.toggle(
+                "envoi-erreur",
+                Boolean(message) && !succes
+            );
+
+            statutEnvoi.setAttribute("role", "status");
+            statutEnvoi.setAttribute("aria-live", "polite");
+        }
+
+
+        function invaliderDevis() {
+
+            devisPretAEnvoyer = false;
+            dernieresInfosDevis = null;
+
+            if (resultatDevis) {
+                resultatDevis.hidden = true;
+            }
+
+            afficherStatut(
+                "Vos informations ont changé. Validez à nouveau le formulaire avant l'envoi."
+            );
+        }
+
+
+        // ==================================================
+        // CALCUL DES TARIFS ET DES REMISES
+        // ==================================================
 
         function calculerDevis() {
 
@@ -459,7 +506,9 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
             const personnages = Array.from(
-                form.querySelectorAll('input[name="personnage"]:checked')
+                form.querySelectorAll(
+                    'input[name="personnage"]:checked'
+                )
             );
 
             const duree = prestation
@@ -477,12 +526,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (tarif && tarif[duree] !== undefined) {
                         totalPersonnages += tarif[duree];
                     }
-
                 });
-
             }
 
             const nombrePersonnages = personnages.length;
+
             const palier = Math.min(nombrePersonnages, 5);
 
             const pourcentageRemise = remisesVGM[palier] || 0;
@@ -493,14 +541,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const totalFinal = totalPersonnages - remise;
 
+
             if (dureeSelectionnee) {
-                dureeSelectionnee.textContent = prestation
-                    ? prestation.value
-                    : "Non sélectionné";
+
+                dureeSelectionnee.textContent =
+                    prestation ? prestation.value : "Non sélectionné";
             }
 
             if (prixPersonnages) {
-                prixPersonnages.textContent = formatPrix(totalPersonnages);
+
+                prixPersonnages.textContent =
+                    formatPrix(totalPersonnages);
             }
 
             if (remiseEl) {
@@ -508,12 +559,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 remiseEl.textContent = remise > 0
                     ? "- " + formatPrix(remise)
                     : "0 €";
-
             }
 
             if (prixTotal) {
-                prixTotal.textContent = formatPrix(totalFinal);
+
+                prixTotal.textContent =
+                    formatPrix(totalFinal);
             }
+
 
             if (messageRemise) {
 
@@ -539,16 +592,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     messageRemise.textContent =
                         "Félicitations ! Vous bénéficiez de la remise maximale VGM de 25 % !";
-
                 }
-
             }
+
 
             return {
 
                 duree: prestation ? prestation.value : "",
 
-                personnages: personnages.map(personnage => personnage.value),
+                personnages: personnages.map(
+                    personnage => personnage.value
+                ),
 
                 nombrePersonnages,
 
@@ -559,15 +613,447 @@ document.addEventListener("DOMContentLoaded", () => {
                 remise,
 
                 total: totalFinal
-
             };
-
         }
 
 
-        // --------------------------------------------------
-        // ACTUALISATION AUTOMATIQUE
-        // --------------------------------------------------
+        // ==================================================
+        // RÉCUPÉRATION DES INFORMATIONS CLIENT
+        // ==================================================
+
+        function valeurChamp(id) {
+
+            const element = document.getElementById(id);
+
+            return element && typeof element.value === "string"
+                ? element.value.trim()
+                : "";
+        }
+
+
+        function recupererInformations(estimation) {
+
+            return {
+
+                client: form.querySelector(
+                    'input[name="client"]:checked'
+                )?.value || "",
+
+                nom: valeurChamp("nom"),
+
+                email: valeurChamp("email"),
+
+                telephone: valeurChamp("telephone"),
+
+                date: valeurChamp("date"),
+
+                adresse: valeurChamp("adresse"),
+
+                ville: valeurChamp("ville"),
+
+                codePostal: valeurChamp("codePostal"),
+
+                details: valeurChamp("details"),
+
+                duree: estimation.duree,
+
+                personnages: estimation.personnages,
+
+                nombrePersonnages: estimation.nombrePersonnages,
+
+                totalInitial: estimation.totalInitial,
+
+                pourcentageRemise: estimation.pourcentageRemise,
+
+                remise: estimation.remise,
+
+                total: estimation.total
+            };
+        }
+
+
+        // ==================================================
+        // FORMATAGE DE LA DATE
+        // ==================================================
+
+        function formaterDate(date) {
+
+            if (!date) return "Non renseignée";
+
+            const morceaux = date.split("-");
+
+            if (morceaux.length !== 3) return date;
+
+            return `${morceaux[2]}/${morceaux[1]}/${morceaux[0]}`;
+        }
+
+
+        // ==================================================
+        // 11 BIS. GÉNÉRATION PDF VGM COSPLAY
+        // ==================================================
+
+        if (boutonPDF) {
+
+            boutonPDF.addEventListener("click", () => {
+
+                if (!devisPretAEnvoyer || !dernieresInfosDevis) {
+
+                    afficherStatut(
+                        "Veuillez d'abord préparer votre devis."
+                    );
+
+                    return;
+                }
+
+
+                // Vérification de jsPDF
+
+                if (!window.jspdf || !window.jspdf.jsPDF) {
+
+                    afficherStatut(
+                        "Le moteur PDF est indisponible. Vérifiez le chargement de jsPDF."
+                    );
+
+                    return;
+                }
+
+
+                const infos = dernieresInfosDevis;
+
+                const { jsPDF } = window.jspdf;
+
+                const pdf = new jsPDF({
+                    orientation: "portrait",
+                    unit: "mm",
+                    format: "a4"
+                });
+
+
+                // DIMENSIONS A4
+
+                const marge = 15;
+                const largeur = 180;
+
+                let y = 15;
+
+                const hauteurPage = 297;
+                const limiteContenu = 278;
+
+
+                // ==================================================
+                // FONCTION TEXTE COMPACTE
+                // ==================================================
+
+                function ajouterTexte(texte, taille = 9, gras = false) {
+
+                    pdf.setFont(
+                        "helvetica",
+                        gras ? "bold" : "normal"
+                    );
+
+                    pdf.setFontSize(taille);
+
+                    const lignes = pdf.splitTextToSize(
+                        String(texte || ""),
+                        largeur
+                    );
+
+                    const hauteurLigne = taille * 0.42;
+
+                    pdf.text(lignes, marge, y);
+
+                    y += lignes.length * hauteurLigne + 1.5;
+                }
+
+
+                // ==================================================
+                // TITRES DE SECTIONS
+                // ==================================================
+
+                function ajouterTitre(texte) {
+
+                    y += 2;
+
+                    pdf.setFont("helvetica", "bold");
+                    pdf.setFontSize(11);
+
+                    pdf.text(texte, marge, y);
+
+                    y += 6;
+
+                    pdf.setDrawColor(180, 180, 180);
+
+                    pdf.line(
+                        marge,
+                        y - 2,
+                        marge + largeur,
+                        y - 2
+                    );
+                }
+
+
+                // ==================================================
+                // EN-TÊTE
+                // ==================================================
+
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(22);
+
+                pdf.text("VGM COSPLAY", marge, y);
+
+                y += 8;
+
+                pdf.setFontSize(12);
+
+                pdf.text("ESTIMATION DE DEVIS", marge, y);
+
+                y += 5;
+
+                pdf.setFont("helvetica", "normal");
+                pdf.setFontSize(8);
+
+                pdf.text(
+                    "Document généré automatiquement par VGM Cosplay",
+                    marge,
+                    y
+                );
+
+                y += 7;
+
+
+                // ==================================================
+                // 1. INFORMATIONS CLIENT
+                // ==================================================
+
+                ajouterTitre("1. INFORMATIONS CLIENT");
+
+                ajouterTexte("Type : " + (infos.client || "Non renseigné"));
+                ajouterTexte("Nom : " + (infos.nom || "Non renseigné"));
+                ajouterTexte("E-mail : " + (infos.email || "Non renseigné"));
+                ajouterTexte("Téléphone : " + (infos.telephone || "Non renseigné"));
+
+
+                // ==================================================
+                // 2. ÉVÉNEMENT
+                // ==================================================
+
+                ajouterTitre("2. ÉVÉNEMENT");
+
+                ajouterTexte("Date : " + formaterDate(infos.date));
+
+                ajouterTexte(
+                    "Adresse : " + (infos.adresse || "Non renseignée")
+                );
+
+                ajouterTexte(
+                    "Ville : " +
+                    [infos.codePostal, infos.ville]
+                        .filter(Boolean)
+                        .join(" ")
+                );
+
+
+                // Informations complémentaires
+
+                if (infos.details) {
+
+                    ajouterTexte(
+                        "Informations complémentaires :",
+                        9,
+                        true
+                    );
+
+                    // Limitation pour préserver la mise en page A4.
+                    // Le texte complet reste disponible dans le formulaire.
+
+                    const detailsPDF = infos.details.length > 450
+                        ? infos.details.substring(0, 450) + "..."
+                        : infos.details;
+
+                    ajouterTexte(detailsPDF, 8);
+                }
+
+
+                // ==================================================
+                // 3. PRESTATION
+                // ==================================================
+
+                ajouterTitre("3. PRESTATION");
+
+                ajouterTexte("Durée : " + infos.duree);
+
+                ajouterTexte(
+                    "Personnages sélectionnés : " +
+                    infos.personnages.join(", ")
+                );
+
+                ajouterTexte(
+                    "Nombre de personnages : " +
+                    infos.nombrePersonnages
+                );
+
+
+                // ==================================================
+                // 4. DÉTAIL DE L'ESTIMATION
+                // ==================================================
+
+                ajouterTitre("4. DÉTAIL DE L'ESTIMATION");
+
+                ajouterTexte(
+                    "Total des personnages : " +
+                    formatPrixPDF(infos.totalInitial),
+                    9,
+                    true
+                );
+
+                ajouterTexte(
+                    "Remise VGM : " +
+                    infos.pourcentageRemise + " %"
+                );
+
+                ajouterTexte(
+                    "Montant de la remise : -" +
+                    formatPrix(infos.remise)
+                );
+
+
+                // ==================================================
+                // TOTAL FINAL
+                // ==================================================
+
+                y += 3;
+
+                pdf.setDrawColor(40, 40, 40);
+
+                pdf.line(
+                    marge,
+                    y,
+                    marge + largeur,
+                    y
+                );
+
+                y += 9;
+
+                pdf.setFont("helvetica", "bold");
+                pdf.setFontSize(14);
+
+                pdf.text(
+                    "TOTAL ESTIMATIF :",
+                    marge,
+                    y
+                );
+
+                pdf.text(
+                    formatPrixPDF(infos.total),
+                    marge + largeur,
+                    y,
+                    { align: "right" }
+                );
+
+                y += 9;
+
+
+                // ==================================================
+                // MENTION IMPORTANTE
+                // ==================================================
+
+                ajouterTexte(
+                    "IMPORTANT : Cette estimation est fournie à titre indicatif. Elle ne constitue pas un devis définitif. Le montant final sera confirmé par VGM Cosplay après étude de votre demande.",
+                    8
+                );
+
+
+                // ==================================================
+                // REMERCIEMENT
+                // ==================================================
+
+                y += 2;
+
+                ajouterTexte(
+                    "Merci pour votre confiance !",
+                    10,
+                    true
+                );
+
+
+                // ==================================================
+                // SÉCURITÉ : CONTENU DANS LA PAGE
+                // ==================================================
+
+                // Aucun pdf.addPage() n'est utilisé :
+                // le document reste sur une seule page.
+                // Si le contenu dépasse la zone prévue, un avertissement
+                // est affiché dans la console pour faciliter l'ajustement.
+
+                if (y > limiteContenu) {
+
+                    console.warn(
+                        "Attention : le contenu du devis approche ou dépasse la zone disponible sur la page A4.",
+                        { positionY: y, limite: limiteContenu }
+                    );
+                }
+
+
+                // ==================================================
+                // PIED DE PAGE
+                // ==================================================
+
+                pdf.setFont("helvetica", "normal");
+                pdf.setFontSize(8);
+
+                pdf.text(
+                    "VGM Cosplay - © 2026",
+                    105,
+                    hauteurPage - 10,
+                    { align: "center" }
+                );
+
+                pdf.text(
+                    "Page 1 / 1",
+                    195,
+                    hauteurPage - 10,
+                    { align: "right" }
+                );
+
+
+                // ==================================================
+                // NOM DU FICHIER
+                // ==================================================
+
+                const nomFichier = (infos.nom || "Client")
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/[^a-zA-Z0-9_-]/g, "_");
+
+
+                // ==================================================
+                // TÉLÉCHARGEMENT
+                // ==================================================
+
+                pdf.save(
+                    "Devis_VGM_Cosplay_" + nomFichier + ".pdf"
+                );
+
+                afficherStatut(
+                    "Votre PDF a été généré et téléchargé avec succès !",
+                    true
+                );
+
+            });
+        }
+
+
+        // ==================================================
+        // INVALIDATION SI LE CLIENT MODIFIE SES INFORMATIONS
+        // ==================================================
+
+        form.addEventListener("input", event => {
+
+            if (event.target.matches("input, textarea, select")) {
+                invaliderDevis();
+            }
+        });
+
 
         form.addEventListener("change", event => {
 
@@ -579,16 +1065,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 calculerDevis();
             }
 
+            invaliderDevis();
         });
+
+
+        // Calcul initial
 
         calculerDevis();
 
 
-        // --------------------------------------------------
-        // ENVOI DU FORMULAIRE FORMSUBMIT
-        // --------------------------------------------------
+        // ==================================================
+        // VALIDATION ET PRÉPARATION DU DEVIS
+        // ==================================================
 
-        form.addEventListener("submit", async event => {
+        form.addEventListener("submit", event => {
 
             event.preventDefault();
 
@@ -596,140 +1086,252 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const estimation = calculerDevis();
 
+
             if (!estimation.duree) {
-                alert("Veuillez sélectionner une durée de prestation.");
+
+                alert(
+                    "Veuillez sélectionner une durée de prestation."
+                );
+
                 return;
             }
 
             if (estimation.personnages.length === 0) {
-                alert("Veuillez sélectionner au moins un personnage.");
+
+                alert(
+                    "Veuillez sélectionner au moins un personnage."
+                );
+
                 return;
             }
 
-            const bouton = form.querySelector('button[type="submit"]');
 
-            if (bouton && bouton.disabled) return;
+            const infos = recupererInformations(estimation);
 
-            const texteBoutonInitial = bouton
-                ? bouton.textContent
-                : "";
 
-            if (bouton) {
-                bouton.disabled = true;
-                bouton.textContent = "Envoi en cours...";
-            }
-
-            try {
-
-                // Construction des données du formulaire
-                const formData = new FormData(form);
-                const data = {};
-
-                for (const [key, value] of formData.entries()) {
-
-                    if (data[key] !== undefined) {
-
-                        if (!Array.isArray(data[key])) {
-                            data[key] = [data[key]];
-                        }
-
-                        data[key].push(value);
-
-                    } else {
-
-                        data[key] = value;
-
-                    }
-
-                }
-
-                // Configuration FormSubmit
-                data["_subject"] =
-                    "Nouvelle demande de devis - VGM Cosplay";
-
-                data["_captcha"] = "true";
-                data["_template"] = "table";
-
-                // Informations tarifaires
-                data["Prix estimatif"] = formatPrix(estimation.total);
-                data["Prix initial"] = formatPrix(estimation.totalInitial);
-                data["Remise VGM"] =
-                    estimation.pourcentageRemise + " %";
-
-                data["Montant de la remise"] =
-                    formatPrix(estimation.remise);
-
-                data["Nombre de personnages"] =
-                    estimation.nombrePersonnages;
-
-                data["Personnages sélectionnés"] =
-                    estimation.personnages.join(", ");
-
-                data["Durée de prestation"] = estimation.duree;
-
-                console.log("Données envoyées :", data);
-
-                // Envoi AJAX
-                const response = await fetch(
-                    "https://formsubmit.co/ajax/vgm_cosplay@outlook.fr",
-                    {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                            "Accept": "application/json"
-                        },
-                        body: JSON.stringify(data)
-                    }
-                );
-
-                // Lecture sécurisée de la réponse
-                const responseText = await response.text();
-
-                console.log("Statut HTTP :", response.status);
-                console.log("Réponse brute FormSubmit :", responseText);
-
-                let result;
-
-                try {
-                    result = JSON.parse(responseText);
-                } catch {
-                    throw new Error(
-                        "Réponse serveur invalide : " + responseText
-                    );
-                }
-
-                console.log("Réponse FormSubmit :", result);
-
-                if (!response.ok || String(result.success) !== "true") {
-                    throw new Error(
-                        result.message || "Erreur lors de l'envoi FormSubmit."
-                    );
-                }
-
-                // Redirection après confirmation
-                window.location.href =
-                    "https://www.vgmcosplay.com/merci.html";
-
-            } catch (error) {
-
-                console.error("Erreur FormSubmit :", error);
+            if (!infos.nom || !infos.email) {
 
                 alert(
-                    "Erreur lors de l'envoi du devis :\n" +
-                    error.message +
-                    "\n\nVeuillez réessayer ou nous contacter directement."
+                    "Veuillez renseigner votre nom et votre adresse e-mail."
                 );
 
-            } finally {
-
-                if (bouton) {
-                    bouton.disabled = false;
-                    bouton.textContent = texteBoutonInitial;
-                }
-
+                return;
             }
 
+
+            dernieresInfosDevis = infos;
+            devisPretAEnvoyer = true;
+
+
+            if (resultatDevis) {
+
+                resultatDevis.hidden = false;
+
+                resultatDevis.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
+
+            afficherStatut(
+                "Votre estimation est prête. Vérifiez les informations puis cliquez sur Envoyer à VGM Cosplay.",
+                true
+            );
         });
+
+
+        // ==================================================
+        // BOUTON DE VALIDATION
+        // ==================================================
+
+        if (
+            boutonGeneration &&
+            boutonGeneration.type === "button"
+        ) {
+
+            boutonGeneration.addEventListener("click", () => {
+
+                if (typeof form.requestSubmit === "function") {
+
+                    form.requestSubmit();
+
+                } else {
+
+                    form.dispatchEvent(new Event("submit", {
+                        bubbles: true,
+                        cancelable: true
+                    }));
+                }
+            });
+        }
+
+
+        // ==================================================
+        // 12. ENVOI DU DEVIS ET CONFIRMATION CLIENT
+        // ==================================================
+
+        if (boutonEnvoi) {
+
+            boutonEnvoi.addEventListener("click", async () => {
+
+                if (!devisPretAEnvoyer || !dernieresInfosDevis) {
+
+                    afficherStatut(
+                        "Veuillez d'abord valider le formulaire."
+                    );
+
+                    return;
+                }
+
+
+                if (
+                    !window.emailjs ||
+                    typeof window.emailjs.send !== "function"
+                ) {
+
+                    afficherStatut("EmailJS n'est pas chargé.");
+
+                    return;
+                }
+
+
+                const infos = dernieresInfosDevis;
+
+                const texteBoutonInitial = boutonEnvoi.textContent;
+
+                boutonEnvoi.disabled = true;
+
+                boutonEnvoi.textContent = "Envoi en cours...";
+
+                afficherStatut("Envoi de votre demande en cours...");
+
+
+                const parametresEmail = {
+
+                    to_email: EMAILJS_DESTINATAIRE,
+
+                    name: infos.nom,
+
+                    email: infos.email,
+
+                    reply_to: infos.email,
+
+                    telephone: infos.telephone,
+
+                    client: infos.client,
+
+                    date: formaterDate(infos.date),
+
+                    adresse: infos.adresse,
+
+                    ville: infos.ville,
+
+                    code_postal: infos.codePostal,
+
+                    duree: infos.duree,
+
+                    personnages: infos.personnages.join(", "),
+
+                    nombre_personnages:
+                        String(infos.nombrePersonnages),
+
+                    prix_initial:
+                        formatPrix(infos.totalInitial),
+
+                    remise:
+                        infos.pourcentageRemise + " %",
+
+                    montant_remise:
+                        formatPrix(infos.remise),
+
+                    prix_total:
+                        formatPrix(infos.total),
+
+                    details:
+                        infos.details ||
+                        "Aucune information complémentaire."
+                };
+
+
+                try {
+
+                    // 1. ENVOI DU DEVIS À VGM COSPLAY
+
+                    await window.emailjs.send(
+                        EMAILJS_SERVICE_ID,
+                        EMAILJS_TEMPLATE_ID,
+                        parametresEmail,
+                        {
+                            publicKey: EMAILJS_PUBLIC_KEY
+                        }
+                    );
+
+                    console.log(
+                        "Demande envoyée à VGM Cosplay."
+                    );
+
+
+                    // 2. CONFIRMATION AUTOMATIQUE AU CLIENT
+
+                    try {
+
+                        await window.emailjs.send(
+                            EMAILJS_SERVICE_ID,
+                            EMAILJS_CONFIRMATION_TEMPLATE_ID,
+                            parametresEmail,
+                            {
+                                publicKey: EMAILJS_PUBLIC_KEY
+                            }
+                        );
+
+                        console.log(
+                            "Confirmation envoyée au client."
+                        );
+
+                        afficherStatut(
+                            "Votre demande a bien été envoyée à VGM Cosplay. Un e-mail de confirmation vient également de vous être envoyé.",
+                            true
+                        );
+
+                    } catch (confirmationError) {
+
+                        console.error(
+                            "Erreur confirmation client :",
+                            confirmationError
+                        );
+
+                        afficherStatut(
+                            "Votre demande a bien été reçue par VGM Cosplay, mais l'e-mail de confirmation au client n'a pas pu être envoyé."
+                        );
+                    }
+
+
+                    boutonEnvoi.textContent = "Demande envoyée";
+
+// Redirection vers la page Merci après envoi réussi
+window.location.href = "merci.html";
+
+
+                } catch (error) {
+
+                    console.error("Erreur EmailJS :", error);
+
+                    afficherStatut(
+                        "L'envoi à VGM Cosplay a échoué. Vérifiez EmailJS et réessayez."
+                    );
+
+                    boutonEnvoi.textContent =
+                        texteBoutonInitial || "Réessayer l'envoi";
+
+
+                } finally {
+
+                    boutonEnvoi.disabled = false;
+                }
+
+            });
+        }
 
     }
 

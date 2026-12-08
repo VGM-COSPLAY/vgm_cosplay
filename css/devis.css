@@ -50,25 +50,6 @@ header {
 }
 
 /* =========================
-   AGENDA CONTAINER
-========================= */
-main.agenda-container {
-    flex: 1;
-    max-width: 1200px;
-    margin: 120px auto 80px auto;
-    padding: 0 20px;
-}
-.agenda-container h1 {
-    text-align: center;
-    font-size: 36px;
-    margin-bottom: 40px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    background: linear-gradient(to right, #0e0e0e, #1a1a1a, #0e0e0e);
-    padding: 20px 0;
-}
-
-/* =========================
    FOOTER
 ========================= */
 footer {
@@ -502,4 +483,106 @@ footer {
         flex-direction: column;
         text-align: center;
     }
+}
+
+/* =========================================
+   RESULTAT DU DEVIS PDF
+========================================= */
+
+.resultat-devis {
+    margin-top: 30px;
+    padding: 30px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px solid #ffcc00;
+    border-radius: 15px;
+    text-align: center;
+    animation: apparitionDevis 0.5s ease;
+}
+
+.resultat-devis[hidden] {
+    display: none !important;
+}
+
+.resultat-devis h2 {
+    color: #ffcc00;
+    margin-bottom: 15px;
+}
+
+.resultat-devis p {
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.pdf-btn,
+.email-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pdf-btn {
+    background: #ffcc00;
+    color: #000;
+}
+
+.email-btn {
+    background: #fff;
+    color: #111;
+    border: 2px solid #ffcc00;
+}
+
+.pdf-btn:hover,
+.email-btn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
+}
+
+.pdf-btn:disabled,
+.email-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#statutEnvoi {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#statutEnvoi.envoi-reussi {
+    color: #16c784;
+}
+
+@keyframes apparitionDevis {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 500px) {
+
+    .resultat-devis {
+        padding: 20px 15px;
+    }
+
+    .pdf-btn,
+    .email-btn {
+        font-size: 14px;
+        padding: 14px;
+    }
+
 }
