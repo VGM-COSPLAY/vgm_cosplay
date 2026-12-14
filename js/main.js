@@ -358,7 +358,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Renard à 9 queues": { 1: 500, 2: 850 },
         "Slenderman": { 1: 200, 2: 340 },
         "Halloween Jack": { 1: 300, 2: 510 },
-        "Santa Jack": { 1: 300, 2: 510 },
+        "Santa Jack": { 1: 350, 2: 510 },
         "Prince des cauchemars": { 1: 250, 2: 425 },
         "Dieu de la mort": { 1: 300, 2: 510 },
         "Pirate musicien": { 1: 300, 2: 510 },
@@ -367,7 +367,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Ryujin": { 1: 500, 2: 850 },
         "Leprechaun": { 1: 250, 2: 425 },
         "Lapin horreur": { 1: 250, 2: 425 },
-        "Magicien de Glace": { 1: 250, 2: 425 }
+        "Magicien de Glace": { 1: 350, 2: 510 }
     };
 
 
