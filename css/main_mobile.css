@@ -360,4 +360,130 @@ body.footer-visible .contact-master {
     height: 36px;
     display: block;
 }
+
+
+
+/* =========================================
+   CORRECTIONS FINALES - AGENDA MOBILE
+========================================= */
+@media screen and (max-width: 768px) {
+
+    /* LARGEUR GÉNÉRALE */
+    html,
+    body {
+        width: 100%;
+        min-width: 0;
+    }
+
+    header,
+    main.agenda-container,
+    footer {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* CONTENEUR AGENDA */
+    main.agenda-container {
+        flex: 1 0 auto;
+        max-width: 100%;
+        margin: 40px auto;
+        padding: 0 12px;
+    }
+
+    .agenda-container h1 {
+        width: 100%;
+        font-size: 24px;
+        padding: 15px 5px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    /* CADRANS DES ÉVÉNEMENTS */
+    .agenda-event {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        padding: 15px 10px;
+        gap: 15px;
+        margin-bottom: 20px;
+        transform: none;
+    }
+
+    .agenda-event:hover {
+        transform: none;
+    }
+
+    /* DATES */
+    .agenda-date {
+        width: 100%;
+        min-width: 0;
+        font-size: 15px;
+        text-align: center;
+        line-height: 1.5;
+    }
+
+    /* GRILLE DES LOGOS */
+    .agenda-images {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: center;
+        justify-items: center;
+        gap: 12px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* LOGOS DES SALONS ET COSTUMES */
+    .agenda-logo {
+        display: block;
+        width: 100%;
+        max-width: 85px;
+        height: 85px;
+        object-fit: contain;
+        margin: auto;
+    }
+
+    .agenda-logo:hover {
+        transform: none;
+    }
+
+    /* FOOTER */
+    footer {
+        flex-shrink: 0;
+        height: auto;
+        padding: 18px 10px;
+        text-align: center;
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        gap: 10px;
+        white-space: normal;
+        overflow: visible;
+    }
+
+    .footer-logo {
+        width: 48px;
+        max-width: 100%;
+        height: auto;
+        flex-shrink: 0;
+    }
+
+    .footer-content h4 {
+        font-size: 11px;
+        line-height: 1.5;
+        white-space: normal;
+        text-align: center;
+    }
+}
+
 }
